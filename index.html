@@ -1,0 +1,185 @@
+<!doctype html>
+<!--
+  This is the main page for the Snake game.
+  The HTML gives the game its structure; script.js adds the behavior,
+  and style.css controls the colors, spacing, and layout.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Make the layout scale correctly on phones and tablets. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Text shown in the browser tab. -->
+    <title>Snake Game</title>
+
+    <!-- Load the stylesheet. It is in the same folder as this file. -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!--
+      The main wrapper keeps the game centered on the page.
+      The small "app-shell" name helps styles target only this area.
+    -->
+    <main class="app-shell">
+      <!-- Header: title and live game statistics. -->
+      <header class="game-header">
+        <div class="title-group">
+          <!-- Eyebrow text is purely decorative branding. -->
+          <p class="eyebrow">Classic arcade</p>
+          <h1>Snake</h1>
+        </div>
+
+        <!--
+          Score cards are easy for script.js to update.
+          Add a matching id to any element whose text will change.
+        -->
+        <div class="score-board" aria-label="Game scores">
+          <div class="score-card">
+            <span class="score-label">Score</span>
+            <strong id="score" class="score-value">0</strong>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Best</span>
+            <strong id="best-score" class="score-value">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <!--
+        The game panel contains the canvas and start/game-over overlay.
+        script.js should use the canvas element with id="game-board".
+      -->
+      <section class="game-panel" aria-label="Snake game">
+        <div class="board-wrap">
+          <!--
+            The width and height attributes set the canvas drawing area.
+            The 600 x 600 square is scaled down by CSS on smaller screens.
+          -->
+          <canvas
+            id="game-board"
+            width="600"
+            height="600"
+            role="img"
+            aria-label="Snake game board"
+          >
+            Your browser does not support the canvas element.
+          </canvas>
+
+          <!--
+            This overlay is hidden or shown by script.js.
+            It can display "Ready?", "Game Over", and a final score.
+          -->
+          <div id="game-overlay" class="game-overlay">
+            <p id="overlay-kicker" class="overlay-kicker">Ready?</p>
+            <h2 id="overlay-title">Press start</h2>
+            <p id="overlay-message" class="overlay-message">
+              Use the arrow keys or WASD to move.
+            </p>
+          </div>
+        </div>
+
+        <!--
+          Main game controls.
+          script.js can listen for clicks on id="start-button".
+        -->
+        <div class="game-actions">
+          <button id="start-button" class="primary-button" type="button">
+            Start game
+          </button>
+
+          <!--
+            The restart button can be shown in the overlay or always available.
+            script.js can use id="restart-button".
+          -->
+          <button id="restart-button" class="secondary-button" type="button">
+            Restart
+          </button>
+        </div>
+      </section>
+
+      <!--
+        A visible control guide helps keyboard and touch users.
+        It also explains what the on-screen buttons should do.
+      -->
+      <aside class="instructions" aria-label="How to play">
+        <p class="instructions-title">How to play</p>
+
+        <div class="instruction-list">
+          <div class="instruction-item">
+            <span class="key-group" aria-label="Arrow keys">
+              <kbd>↑</kbd>
+              <span class="key-row">
+                <kbd>←</kbd>
+                <kbd>↓</kbd>
+                <kbd>→</kbd>
+              </span>
+            </span>
+            <span>Move</span>
+          </div>
+
+          <div class="instruction-item">
+            <span class="key-group" aria-label="W A S D keys">
+              <kbd>W</kbd>
+              <span class="key-row">
+                <kbd>A</kbd>
+                <kbd>S</kbd>
+                <kbd>D</kbd>
+              </span>
+            </span>
+            <span>Also move</span>
+          </div>
+
+          <p class="instruction-tip">
+            Eat the red fruit and avoid the walls and your own tail.
+          </p>
+        </div>
+      </aside>
+
+      <!--
+        Mobile touch controls.
+        Each button has a data-direction value for script.js to read.
+      -->
+      <nav class="touch-controls" aria-label="Touch controls">
+        <button
+          class="direction-button up"
+          type="button"
+          data-direction="up"
+          aria-label="Move up"
+        >
+          ↑
+        </button>
+        <button
+          class="direction-button left"
+          type="button"
+          data-direction="left"
+          aria-label="Move left"
+        >
+          ←
+        </button>
+        <button
+          class="direction-button down"
+          type="button"
+          data-direction="down"
+          aria-label="Move down"
+        >
+          ↓
+        </button>
+        <button
+          class="direction-button right"
+          type="button"
+          data-direction="right"
+          aria-label="Move right"
+        >
+          →
+        </button>
+      </nav>
+    </main>
+
+    <!-- Load JavaScript after the HTML so all elements exist before it runs. -->
+    <script src="script.js"></script>
+  </body>
+</html>
